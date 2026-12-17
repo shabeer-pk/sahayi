@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<title>സഹായി – എല്ലാവർക്കും ഒരു AI സഹായി</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#1f2937;--muted:#6b7280;--line:#e5e1d8;--brand:#0f766e;--brand2:#14b8a6;--warn:#b45309;--bad:#b91c1c;--good:#15803d;--r:16px}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1514;--card:#18211f;--ink:#e7ece9;--muted:#9aa6a2;--line:#2a3532;--brand:#2dd4bf;--brand2:#14b8a6;--warn:#f59e0b;--bad:#f87171;--good:#4ade80}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Malayalam",system-ui,sans-serif;font-size:16px;line-height:1.6;padding-bottom:env(safe-area-inset-bottom)}
+header{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
+@media (prefers-color-scheme:dark){header{background:#0b3b36}}
+header h1{font-size:20px;margin:0;flex:1}
+header button{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:12px;padding:8px 12px;font-size:16px}
+main{max-width:640px;margin:0 auto;padding:16px}
+.hero{margin:4px 0 16px}.hero p{margin:4px 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;text-align:left;color:var(--ink);font:inherit;cursor:pointer;min-height:150px;display:flex;flex-direction:column;gap:6px}
+.tile .ic{font-size:34px}.tile b{font-size:17px}.tile span{color:var(--muted);font-size:13.5px;line-height:1.45}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0}
+.card h3{margin:0 0 8px;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:600;background:var(--brand);color:#fff;cursor:pointer}
+@media (prefers-color-scheme:dark){.btn{color:#062a26}}
+.btn.alt{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.small{padding:7px 12px;font-size:14px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+textarea,input[type=text],input[type=password],input[type=number],select{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+label.chk{display:inline-flex;gap:6px;align-items:center;font-size:14.5px}
+.back{background:none;border:0;color:var(--brand);font:inherit;font-weight:600;padding:4px 0;margin-bottom:6px;cursor:pointer}
+.preview{max-width:100%;max-height:260px;border-radius:12px;display:block;margin:10px auto 0}
+.muted{color:var(--muted);font-size:14px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;background:var(--bg);border:1px solid var(--line)}
+.pill.high{color:var(--bad);border-color:var(--bad)}.pill.medium{color:var(--warn);border-color:var(--warn)}.pill.low{color:var(--good);border-color:var(--good)}
+.big{font-size:18px;font-weight:700}
+.deadline{background:rgba(180,83,9,.1);border-left:4px solid var(--warn);padding:10px 12px;border-radius:10px;margin:10px 0}
+.warnbox{background:rgba(185,28,28,.08);border-left:4px solid var(--bad);padding:10px 12px;border-radius:10px;margin:10px 0}
+ul,ol{padding-left:22px;margin:6px 0}
+.mic{width:96px;height:96px;border-radius:50%;font-size:40px;border:0;background:var(--brand);color:#fff;display:block;margin:10px auto;cursor:pointer;box-shadow:0 6px 20px rgba(15,118,110,.35)}
+.mic.on{background:var(--bad);animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(185,28,28,.5)}100%{box-shadow:0 0 0 22px rgba(185,28,28,0)}}
+.rem{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.rem:last-child{border-bottom:0}.rem .t{flex:1}.rem .t small{color:var(--muted)}
+.dish{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.story{border-bottom:1px dashed var(--line);padding:14px 0}.story:last-child{border-bottom:0}
+.story h4{margin:0 0 4px;font-size:18px}.story p{white-space:pre-wrap;margin:6px 0}
+.tag{font-size:12px;background:var(--brand);color:#fff;padding:1px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+@media (prefers-color-scheme:dark){.tag{color:#062a26}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;font-size:14.5px;opacity:0;transition:.25s;pointer-events:none;max-width:90%;z-index:50}
+#toast.show{opacity:.95}
+.loading{display:flex;gap:10px;align-items:center;color:var(--muted);padding:12px 0}
+.spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--brand);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+dialog{border:0;border-radius:var(--r);padding:0;max-width:520px;width:92%;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.dlg{padding:18px}.dlg h3{margin-top:0}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 0 30px}
+.hidden{display:none!important}
+.printonly{display:none}
+@media print{header,footer,.noprint,#toast{display:none!important}body{background:#fff;color:#000}.printonly{display:block}main{max-width:none}.card{border:0;padding:0}.story{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🤝 സഹായി</h1>
+  <button id="btnSettings" aria-label="Settings">⚙️</button>
+</header>
+
+<main>
+  <!-- HOME -->
+  <section id="v-home">
+    <div class="hero">
+      <div class="big">എന്താണ് ഇന്ന് വേണ്ടത്?</div>
+      <p>ഫോട്ടോ എടുക്കൂ, അല്ലെങ്കിൽ സംസാരിക്കൂ. ബാക്കി സഹായി നോക്കും, മലയാളത്തിൽ.</p>
+    </div>
+    <div class="grid">
+      <button class="tile" data-go="paper"><div class="ic">📄</div><b>പേപ്പർ സഹായി</b><span>അറബിക്/ഇംഗ്ലീഷ് കടലാസ് മലയാളത്തിൽ മനസ്സിലാക്കാം</span></button>
+      <button class="tile" data-go="cook"><div class="ic">🍛</div><b>ഇന്ന് എന്ത് വെക്കും?</b><span>ഫ്രിഡ്ജിന്റെ ഫോട്ടോയിൽ നിന്ന് ഇന്നത്തെ വിഭവം</span></button>
+      <button class="tile" data-go="remind" style="grid-column:1/-1;min-height:auto"><div class="ic">🎙️</div><b>പറയൂ, ഓർക്കാം</b><span>ഒരു വാചകം പറഞ്ഞാൽ ഓർമ്മപ്പെടുത്തൽ റെഡി</span></button>
+    </div>
+    <div class="card" id="homeRem">
+      <h3>⏰ അടുത്ത ഓർമ്മപ്പെടുത്തലുകൾ</h3>
+      <div id="homeRemList" class="muted">ഒന്നുമില്ല</div>
+    </div>
+    <div class="card hidden" id="keyHint">
+      <h3>🔑 തുടങ്ങാൻ ഒരു കാര്യം</h3>
+      <p class="muted">AI ഉപയോഗിക്കാൻ ഒരു സൗജന്യ Gemini API key വേണം. ⚙️ അമർത്തി ചേർക്കൂ. Key ഇല്ലാതെയും ഓരോ ഭാഗത്തും "ഉദാഹരണം" കാണാം.</p>
+      <button class="btn small" onclick="openSettings()">Key ചേർക്കുക</button>
+    </div>
+  </section>
+
+  <!-- PAPER -->
+  <section id="v-paper" class="hidden">
+    <button class="back" data-go="home">← തിരികെ</button>
+    <div class="big">📄 പേപ്പർ സഹായി</div>
+    <p class="muted">നോട്ടീസ്, ബാങ്ക് കത്ത്, ഫൈൻ, ബിൽ, കരാർ... എന്തിന്റെയും ഫോട്ടോ എടുക്കൂ. എന്താണ്, എന്ത് ചെയ്യണം, എന്ന് വരെ എന്ന് മലയാളത്തിൽ പറഞ്ഞുതരാം.</p>
+    <div class="card noprint">
+      <div class="row">
+        <label class="btn"><input type="file" id="paperCam" accept="image/*" capture="environment" hidden>📷 ഫോട്ടോ എടുക്കുക</label>
+        <label class="btn alt"><input type="file" id="paperFile" accept="image/*,application/pdf" hidden>🖼️ ഗാലറി / PDF</label>
+      </div>
+      <img id="paperPrev" class="preview hidden" alt="">
+      <div id="paperPdf" class="muted hidden"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn block" id="paperGo" disabled>മലയാളത്തിൽ വിശദീകരിക്കൂ</button>
+      </div>
+      <div class="row" style="margin-top:8px"><button class="btn alt small" id="paperDemo">ഉദാഹരണം കാണാം</button></div>
+    </div>
+    <div id="paperOut"></div>
+  </section>
+
+  <!-- COOK -->
+  <section id="v-cook" class="hidden">
+    <button class="back" data-go="home">← തിരികെ</button>
+    <div class="big">🍛 ഇന്ന് എന്ത് വെക്കും?</div>
+    <p class="muted">ഫ്രിഡ്ജ്/അടുക്കളയുടെ ഫോട്ടോ എടുക്കൂ, അല്ലെങ്കിൽ ഉള്ള സാധനങ്ങൾ ടൈപ്പ് ചെയ്യൂ.</p>
+    <div class="card">
+      <div class="row">
+        <label class="btn"><input type="file" id="cookCam" accept="image/*" capture="environment" hidden>📷 ഫോട്ടോ</label>
+        <label class="btn alt"><input type="file" id="cookFile" accept="image/*" hidden>🖼️ ഗാലറി</label>
+      </div>
+      <img id="cookPrev" class="preview hidden" alt="">
+      <p class="muted" style="margin:12px 0 4px">അല്ലെങ്കിൽ ഉള്ളത് എഴുതൂ:</p>
+      <input type="text" id="cookText" placeholder="ഉദാ: മുട്ട, ഉള്ളി, തക്കാളി, ചോറ് ബാക്കി">
+      <div class="row" style="margin-top:10px">
+        <label class="chk"><input type="checkbox" id="cookVeg"> വെജ് മാത്രം</label>
+        <label class="chk"><input type="checkbox" id="cookQuick"> 30 മിനിറ്റിൽ</label>
+        <label class="chk">ആളുകൾ <input type="number" id="cookPpl" value="2" min="1" max="20" style="width:70px;padding:6px"></label>
+      </div>
+      <button class="btn block" id="cookGo" style="margin-top:12px">വിഭവങ്ങൾ നിർദ്ദേശിക്കൂ</button>
+      <div class="row" style="margin-top:8px"><button class="btn alt small" id="cookDemo">ഉദാഹരണം കാണാം</button></div>
+    </div>
+    <div id="cookOut"></div>
+  </section>
+
+  <!-- REMIND -->
+  <section id="v-remind" class="hidden">
+    <button class="back" data-go="home">← തിരികെ</button>
+    <div class="big">🎙️ പറയൂ, ഓർക്കാം</div>
+    <p class="muted">മൈക്ക് അമർത്തി സാധാരണ പോലെ പറയൂ: "നാളെ വൈകുന്നേരം 5 മണിക്ക് ഉമ്മയെ വിളിക്കണം", "എല്ലാ മാസവും 25-ന് വാടക കൊടുക്കണം".</p>
+    <div class="card">
+      <button class="mic" id="remMic" aria-label="Speak">🎙️</button>
+      <textarea id="remText" placeholder="അല്ലെങ്കിൽ ഇവിടെ ടൈപ്പ് ചെയ്യൂ (മലയാളം / Manglish / English)" style="min-height:70px"></textarea>
+      <button class="btn block" id="remGo" style="margin-top:10px">ഓർമ്മപ്പെടുത്തൽ ഉണ്ടാക്കൂ</button>
+      <div class="row" style="margin-top:8px"><button class="btn alt small" id="remDemo">ഉദാഹരണം കാണാം</button><button class="btn alt small" id="remNotif">🔔 അറിയിപ്പ് ഓൺ ചെയ്യുക</button></div>
+      <p class="muted" style="margin-top:10px">ആപ്പ് തുറന്നിരിക്കുമ്പോൾ ഇവിടെ അറിയിപ്പ് വരും. ഉറപ്പിന് "📅 കലണ്ടറിൽ" അമർത്തി ഫോണിന്റെ കലണ്ടറിൽ ചേർക്കൂ.</p>
+    </div>
+    <div id="remOut"></div>
+    <div class="card"><h3>എല്ലാ ഓർമ്മപ്പെടുത്തലുകളും</h3><div id="remList" class="muted">ഒന്നുമില്ല</div></div>
+  </section>
+
+  <footer>സഹായി · Created by Shabeer</footer>
+</main>
+
+<dialog id="dlgSettings">
+  <div class="dlg">
+    <h3>⚙️ ക്രമീകരണങ്ങൾ</h3>
+    <p class="muted">aistudio.google.com-ൽ നിന്ന് സൗജന്യമായി ഒരു Gemini API key എടുത്ത് ഇവിടെ ഇടൂ. Key ഈ ഫോണിൽ മാത്രമേ സൂക്ഷിക്കൂ.</p>
+    <label>Gemini API key</label>
+    <input type="password" id="setKey" placeholder="AIza..." autocomplete="off">
+    <label style="display:block;margin-top:10px">മോഡൽ</label>
+    <input type="text" id="setModel" placeholder="gemini-2.5-flash">
+    <p class="muted" style="margin-top:12px">ശ്രദ്ധിക്കുക: സൗജന്യ Gemini key-ൽ അയക്കുന്ന ഫോട്ടോയും വാക്കുകളും Google ഉപയോഗിച്ചേക്കാം. സ്വകാര്യമായ രേഖകൾക്ക് പകരം ഡെമോയ്ക്ക് sample കടലാസുകൾ ഉപയോഗിക്കൂ.</p>
+    <div class="row" style="justify-content:space-between;margin-top:14px">
+      <button class="btn alt small" id="setClear">എല്ലാ ഡാറ്റയും മായ്ക്കുക</button>
+      <div class="row"><button class="btn alt" id="setCancel">വേണ്ട</button><button class="btn" id="setSave">സേവ്</button></div>
+    </div>
+  </div>
+</dialog>
+<div id="toast"></div>
+
+<script>
+/* ---------- storage ---------- */
+const LS='sahayi_v1';
+const store=(()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return{}}})();
+store.settings=store.settings||{key:'',model:'gemini-2.5-flash'};
+store.reminders=store.reminders||[];
+function save(){localStorage.setItem(LS,JSON.stringify(store))}
+
+/* ---------- helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=a=>(a&&a.length)?'<ul>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
+const olist=a=>(a&&a.length)?'<ol>'+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ol>':'';
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3200)}
+const loading=(m='സഹായി ആലോചിക്കുന്നു...')=>`<div class="card"><div class="loading"><div class="spin"></div>${esc(m)}</div></div>`;
+const errBox=e=>`<div class="card warnbox">ക്ഷമിക്കണം, ഒരു പ്രശ്നം: ${esc(e.message||e)}<br><span class="muted">Key ശരിയാണോ, ഇന്റർനെറ്റ് ഉണ്ടോ എന്ന് നോക്കൂ.</span></div>`;
+const pad=n=>String(n).padStart(2,'0');
+function nowLocal(){const d=new Date();return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())} (${['ഞായർ','തിങ്കൾ','ചൊവ്വ','ബുധൻ','വ്യാഴം','വെള്ളി','ശനി'][d.getDay()]}, ${new Date().toLocaleDateString('en-US',{weekday:'long'})})`}
+function fmtWhen(at){const d=new Date(at);if(isNaN(d))return at;return d.toLocaleString('ml-IN',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
+function speak(text){if(!('speechSynthesis' in window)){toast('ഈ ഫോണിൽ വായിച്ചുകേൾപ്പിക്കാൻ പറ്റില്ല');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ml-IN';const v=speechSynthesis.getVoices().find(v=>/^ml/i.test(v.lang));if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u)}
+
+/* ---------- navigation ---------- */
+function go(v){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));$('v-'+v).classList.remove('hidden');scrollTo(0,0);if(v==='home')renderHome();if(v==='remind')renderReminders();history.replaceState(null,'','#'+v)}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+
+/* ---------- settings ---------- */
+function openSettings(){$('setKey').value=store.settings.key||'';$('setModel').value=store.settings.model||'gemini-2.5-flash';$('dlgSettings').showModal()}
+$('btnSettings').onclick=openSettings;
+$('setCancel').onclick=()=>$('dlgSettings').close();
+$('setSave').onclick=()=>{store.settings.key=$('setKey').value.trim();store.settings.model=$('setModel').value.trim()||'gemini-2.5-flash';save();$('dlgSettings').close();toast('സേവ് ചെയ്തു');renderHome()};
+$('setClear').onclick=()=>{if(confirm('എല്ലാ ഓർമ്മപ്പെടുത്തലുകളും key-യും മായ്ക്കണോ?')){localStorage.removeItem(LS);location.reload()}};
+
+/* ---------- Gemini ---------- */
+async function gemini(parts,schema,temperature=.4){
+  const s=store.settings;
+  if(!s.key){openSettings();throw new Error('ആദ്യം ⚙️-ൽ Gemini key ചേർക്കൂ')}
+  const body={contents:[{role:'user',parts}],generationConfig:{temperature}};
+  if(schema){body.generationConfig.responseMimeType='application/json';body.generationConfig.responseSchema=schema}
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(s.model||'gemini-2.5-flash')}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':s.key},body:JSON.stringify(body)});
+  let j={};try{j=await r.json()}catch(e){}
+  if(!r.ok)throw new Error(j.error?.message||('HTTP '+r.status));
+  const t=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('').trim();
+  if(!t)throw new Error('AI-യിൽ നിന്ന് ഉത്തരം കിട്ടിയില്ല, ഒന്നുകൂടി ശ്രമിക്കൂ');
+  if(!schema)return t;
+  try{return JSON.parse(t)}catch(e){const m=t.match(/\{[\s\S]*\}/);if(m)return JSON.parse(m[0]);throw new Error('ഉത്തരം വായിക്കാൻ പറ്റിയില്ല')}
+}
+const S=(props,req)=>({type:'OBJECT',properties:props,required:req||Object.keys(props)});
+const STR={type:'STRING'},ARR={type:'ARRAY',items:{type:'STRING'}};
+
+/* ---------- media helpers ---------- */
+function readImage(file,max=1600){return new Promise((res,rej)=>{const img=new Image(),url=URL.createObjectURL(file);img.onload=()=>{let w=img.naturalWidth,h=img.naturalHeight;const sc=Math.min(1,max/Math.max(w,h));w=Math.round(w*sc);h=Math.round(h*sc);const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);URL.revokeObjectURL(url);const d=c.toDataURL('image/jpeg',.85);res({mime:'image/jpeg',data:d.split(',')[1],preview:d})};img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('ഫോട്ടോ തുറക്കാൻ പറ്റിയില്ല'))};img.src=url})}
+function readRaw(file){return new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=()=>rej(new Error('ഫയൽ വായിക്കാൻ പറ്റിയില്ല'));fr.readAsDataURL(file)})}
+function audioMime(f){if(f.type&&f.type!=='application/octet-stream'){return f.type==='audio/opus'?'audio/ogg':f.type}const ext=(f.name.split('.').pop()||'').toLowerCase();return({opus:'audio/ogg',ogg:'audio/ogg',mp3:'audio/mp3',wav:'audio/wav',aac:'audio/aac',flac:'audio/flac',m4a:'audio/aac'})[ext]||'audio/ogg'}
+
+/* ---------- speech recognition ---------- */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function makeListener(btn,box,continuous){
+  let rec=null,on=false,base='';
+  btn.onclick=()=>{
+    if(!SR){toast('ഈ ബ്രൗസറിൽ voice ഇല്ല. Chrome ഉപയോഗിക്കൂ, അല്ലെങ്കിൽ ടൈപ്പ് ചെയ്യൂ');return}
+    if(on){rec&&rec.stop();return}
+    rec=new SR();rec.lang='ml-IN';rec.interimResults=true;rec.continuous=continuous;
+    base=box.value?box.value.trim()+' ':'';
+    rec.onresult=e=>{let fin='',tmp='';for(let i=0;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=t+' ';else tmp+=t}box.value=(base+fin+tmp).trim()};
+    rec.onerror=e=>{if(e.error==='not-allowed')toast('മൈക്ക് അനുവാദം കൊടുക്കൂ');else if(e.error!=='no-speech'&&e.error!=='aborted')toast('Voice പ്രശ്നം: '+e.error)};
+    rec.onend=()=>{if(on&&continuous){base=box.value?box.value.trim()+' ':'';try{rec.start();return}catch(e){}}on=false;btn.classList.remove('on')};
+    btn._stop=()=>{on=false;rec&&rec.stop()};
+    try{rec.start();on=true;btn.classList.add('on');toast(continuous?'പറഞ്ഞോളൂ... നിർത്താൻ വീണ്ടും അമർത്തൂ':'പറഞ്ഞോളൂ...')}catch(e){toast('മൈക്ക് തുടങ്ങാൻ പറ്റിയില്ല')}
+    if(!continuous)rec.onend=()=>{on=false;btn.classList.remove('on');if(box.value.trim()&&btn.dataset.auto)$(btn.dataset.auto).click()};
+  };
+  return()=>{if(on){on=false;rec&&rec.stop();btn.classList.remove('on')}};
+}
+
+/* ---------- reminders ---------- */
+function addReminder(r){r.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);r.fired=false;store.reminders.push(r);save();renderHome();renderReminders()}
+function nextOcc(r){let d=new Date(r.at);if(isNaN(d))return null;const now=new Date();if(r.repeat&&r.repeat!=='none'){let guard=0;while(d<now&&guard++<1000){if(r.repeat==='daily')d.setDate(d.getDate()+1);else if(r.repeat==='weekly')d.setDate(d.getDate()+7);else if(r.repeat==='monthly')d.setMonth(d.getMonth()+1);else if(r.repeat==='yearly')d.setFullYear(d.getFullYear()+1);else break}}return d}
+const repName={none:'',daily:'എല്ലാ ദിവസവും',weekly:'എല്ലാ ആഴ്ചയും',monthly:'എല്ലാ മാസവും',yearly:'എല്ലാ വർഷവും'};
+function remHTML(r,small){const d=nextOcc(r);const when=d?fmtWhen(d):r.at;return `<div class="rem"><div style="font-size:22px">⏰</div><div class="t"><b>${esc(r.title)}</b><br><small>${esc(when)}${r.repeat&&r.repeat!=='none'?' · '+esc(repName[r.repeat]||r.repeat):''}${r.source?' · '+esc(r.source):''}</small>${r.note&&!small?'<br><small>'+esc(r.note)+'</small>':''}</div>${small?'':`<div class="row" style="flex-direction:column;gap:6px"><button class="btn alt small" onclick="downloadICS('${r.id}')">📅 കലണ്ടറിൽ</button><button class="btn alt small" onclick="delReminder('${r.id}')">🗑️</button></div>`}</div>`}
+function sortedRem(){return store.reminders.map(r=>({r,d:nextOcc(r)})).filter(x=>x.d&&(x.d>=new Date(Date.now()-36e5)||(x.r.repeat&&x.r.repeat!=='none'))).sort((a,b)=>a.d-b.d).map(x=>x.r)}
+function renderHome(){const a=sortedRem().slice(0,3);$('homeRemList').innerHTML=a.length?a.map(r=>remHTML(r,true)).join(''):'<span class="muted">ഒന്നുമില്ല. "പറയൂ, ഓർക്കാം" ഉപയോഗിച്ച് ചേർക്കൂ.</span>';$('keyHint').classList.toggle('hidden',!!store.settings.key)}
+function renderReminders(){const all=[...store.reminders].sort((a,b)=>(nextOcc(a)||0)-(nextOcc(b)||0));$('remList').innerHTML=all.length?all.map(r=>remHTML(r)).join(''):'<span class="muted">ഒന്നുമില്ല</span>'}
+function delReminder(id){store.reminders=store.reminders.filter(r=>r.id!==id);save();renderReminders();renderHome()}
+function icsDate(d){return `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`}
+function icsEsc(s){return String(s||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/[,;]/g,m=>'\\'+m)}
+function downloadICS(id){const r=store.reminders.find(x=>x.id===id);if(!r)return;const d=nextOcc(r)||new Date(r.at);const e=new Date(d.getTime()+30*6e4);const rr={daily:'DAILY',weekly:'WEEKLY',monthly:'MONTHLY',yearly:'YEARLY'}[r.repeat];
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sahayi//ML','BEGIN:VEVENT','UID:'+r.id+'@sahayi','DTSTAMP:'+icsDate(new Date()),'DTSTART:'+icsDate(d),'DTEND:'+icsDate(e),'SUMMARY:'+icsEsc(r.title),'DESCRIPTION:'+icsEsc(r.note||'സഹായി'),...(rr?['RRULE:FREQ='+rr]:[]),'BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(r.title),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download=(r.title||'reminder').slice(0,40)+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
+$('remNotif').onclick=async()=>{if(!('Notification' in window)){toast('ഈ ബ്രൗസറിൽ അറിയിപ്പ് ഇല്ല');return}const p=await Notification.requestPermission();toast(p==='granted'?'അറിയിപ്പ് ഓൺ ആയി':'അനുവാദം കിട്ടിയില്ല')};
+setInterval(()=>{const now=Date.now();let ch=false;store.reminders.forEach(r=>{const d=nextOcc(r);if(!d)return;const key=d.toISOString();if(d.getTime()<=now&&now-d.getTime()<10*6e4&&r.lastFired!==key){r.lastFired=key;ch=true;toast('⏰ '+r.title);speak(r.title);try{if(Notification.permission==='granted')new Notification('⏰ സഹായി',{body:r.title})}catch(e){}}});if(ch)save()},20000);
+
+/* ---------- 1. PAPER ---------- */
+let paperFile=null,paperLast=null;
+async function pickPaper(f){if(!f)return;$('paperOut').innerHTML='';try{if(f.type==='application/pdf'){paperFile={mime:'application/pdf',data:await readRaw(f)};$('paperPrev').classList.add('hidden');$('paperPdf').textContent='📑 '+f.name;$('paperPdf').classList.remove('hidden')}else{paperFile=await readImage(f);$('paperPrev').src=paperFile.preview;$('paperPrev').classList.remove('hidden');$('paperPdf').classList.add('hidden')}$('paperGo').disabled=false}catch(e){toast(e.message)}}
+$('paperCam').onchange=e=>pickPaper(e.target.files[0]);$('paperFile').onchange=e=>pickPaper(e.target.files[0]);
+const paperSchema=S({doc_type:STR,from:STR,original_language:STR,summary:STR,key_points:ARR,amount:STR,deadline_date:STR,deadline_text:STR,actions:ARR,warning:STR,risk:{type:'STRING',enum:['low','medium','high']}});
+const paperPrompt=`You are "Sahayi", a kind helper for Malayali people (many living in Gulf countries) who cannot easily read Arabic, English legal or official language.
+Look at this document and explain it in very simple, everyday Malayalam (Malayalam script), like explaining to an elder at home. Avoid jargon. Keep names, numbers, amounts and dates exactly as written.
+Fill the JSON:
+- doc_type: what kind of document this is (Malayalam, short)
+- from: who sent it (organisation/person) or ""
+- original_language: language of the document
+- summary: 2-3 short Malayalam sentences: what it says and why it matters
+- key_points: 3-6 short Malayalam points
+- amount: any money to pay or received with currency, else ""
+- deadline_date: the most important deadline as YYYY-MM-DD, else ""
+- deadline_text: Malayalam sentence about the deadline and what happens if missed, else ""
+- actions: clear numbered steps in Malayalam of what the person should do next
+- warning: if anything looks like a scam/phishing or risky (asks for OTP, card, password, unusual payment link), warn in Malayalam; else ""
+- risk: low / medium / high urgency
+Today is ${'${TODAY}'}. Never invent facts that are not in the document; if something is unclear, say so.`;
+function renderPaper(o,demo){paperLast=o;const amt=o.amount?`<p><b>💰 തുക:</b> ${esc(o.amount)}</p>`:'';
+  const dl=(o.deadline_date||o.deadline_text)?`<div class="deadline">⏳ <b>${esc(o.deadline_date||'')}</b> ${esc(o.deadline_text||'')}</div>`:'';
+  const w=o.warning?`<div class="warnbox">⚠️ ${esc(o.warning)}</div>`:'';
+  const riskName={low:'സാവധാനം മതി',medium:'ശ്രദ്ധിക്കണം',high:'ഉടനെ ചെയ്യണം'};
+  $('paperOut').innerHTML=`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(o.doc_type||'രേഖ')}${demo?'<span class="tag">ഉദാഹരണം</span>':''}</h3><span class="pill ${esc(o.risk)}">${esc(riskName[o.risk]||o.risk||'')}</span></div>
+  ${o.from?`<p class="muted" style="margin:4px 0">അയച്ചത്: ${esc(o.from)}${o.original_language?' · ഭാഷ: '+esc(o.original_language):''}</p>`:''}
+  <p class="big" style="font-weight:600;font-size:17px">${esc(o.summary)}</p>${w}${dl}${amt}
+  ${o.key_points?.length?'<h3>പ്രധാന കാര്യങ്ങൾ</h3>'+list(o.key_points):''}
+  ${o.actions?.length?'<h3>✅ ഇനി എന്ത് ചെയ്യണം</h3>'+olist(o.actions):''}
+  <div class="row" style="margin-top:12px"><button class="btn small" id="pSpeak">🔊 കേൾക്കാം</button>${o.deadline_date?'<button class="btn small alt" id="pRem">⏰ ഓർമ്മപ്പെടുത്തൽ</button>':''}<button class="btn small alt" id="pShare">📤 ഷെയർ</button></div></div>
+  <div class="card"><h3>❓ ഇതിനെക്കുറിച്ച് എന്തെങ്കിലും ചോദിക്കാം</h3><input type="text" id="pQ" placeholder="ഉദാ: ഇത് എവിടെ പോയി അടയ്ക്കണം?"><button class="btn small" id="pAsk" style="margin-top:8px">ചോദിക്കൂ</button><div id="pAns"></div></div>`;
+  const plain=[o.doc_type,o.summary,...(o.key_points||[]),o.deadline_text,o.amount?('തുക '+o.amount):'',...(o.actions||[]),o.warning].filter(Boolean).join('. ');
+  $('pSpeak').onclick=()=>speak(plain);
+  $('pShare').onclick=async()=>{const txt='📄 '+(o.doc_type||'')+'\n'+o.summary+'\n'+(o.deadline_text||'')+'\n'+(o.actions||[]).map((a,i)=>(i+1)+'. '+a).join('\n')+'\n— സഹായി';if(navigator.share){try{await navigator.share({text:txt})}catch(e){}}else{await navigator.clipboard?.writeText(txt);toast('കോപ്പി ചെയ്തു')}};
+  if($('pRem'))$('pRem').onclick=()=>{const d=new Date(o.deadline_date+'T09:00');d.setDate(d.getDate()-2);const at=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T09:00`;addReminder({title:(o.doc_type||'രേഖ')+': അവസാന തീയതി '+o.deadline_date,at,repeat:'none',note:o.deadline_text||'',source:'പേപ്പർ സഹായി'});toast('2 ദിവസം മുമ്പ് രാവിലെ 9-ന് ഓർമ്മിപ്പിക്കാം')};
+  $('pAsk').onclick=async()=>{const q=$('pQ').value.trim();if(!q)return;if(demo||!paperFile){$('pAns').innerHTML='<p class="muted">ഉദാഹരണത്തിൽ ചോദ്യം പറ്റില്ല. ഒരു യഥാർത്ഥ ഫോട്ടോ ഇട്ടു നോക്കൂ.</p>';return}$('pAns').innerHTML=loading();try{const a=await gemini([{inline_data:{mime_type:paperFile.mime,data:paperFile.data}},{text:`Earlier explanation (JSON): ${JSON.stringify(o)}\nThe user asks (answer in simple Malayalam, 2-5 sentences, only from the document; say if unsure): ${q}`}]);$('pAns').innerHTML='<p>'+esc(a).replace(/\n/g,'<br>')+'</p>'}catch(e){$('pAns').innerHTML=errBox(e)}};
+}
+$('paperGo').onclick=async()=>{if(!paperFile)return;$('paperOut').innerHTML=loading('കടലാസ് വായിക്കുന്നു...');try{const o=await gemini([{inline_data:{mime_type:paperFile.mime,data:paperFile.data}},{text:paperPrompt.replace('${TODAY}',nowLocal())}],paperSchema,.2);renderPaper(o)}catch(e){$('paperOut').innerHTML=errBox(e)}};
+$('paperDemo').onclick=()=>renderPaper({doc_type:'ഫ്ലാറ്റ് വാടക കരാർ പുതുക്കാനുള്ള അറിയിപ്പ്',from:'കെട്ടിട ഉടമയുടെ ഓഫീസ്',original_language:'അറബിക്',summary:'നിങ്ങളുടെ ഫ്ലാറ്റിന്റെ വാടക കരാർ അടുത്ത മാസം തീരുന്നു. തുടരണമെങ്കിൽ പുതിയ കരാർ ഒപ്പിട്ട് ആദ്യ ഗഡു അടയ്ക്കണം.',key_points:['പുതിയ വാർഷിക വാടക 18,000 റിയാൽ','രണ്ട് ഗഡുക്കളായി അടയ്ക്കാം','ഒഴിയുകയാണെങ്കിൽ 30 ദിവസം മുമ്പ് എഴുതി അറിയിക്കണം'],amount:'9,000 SAR (ആദ്യ ഗഡു)',deadline_date:'2027-01-15',deadline_text:'ജനുവരി 15-നകം മറുപടി കൊടുത്തില്ലെങ്കിൽ കരാർ പുതുക്കാത്തതായി കണക്കാക്കും.',actions:['ഓഫീസിൽ പോയി പുതിയ കരാർ വായിച്ച് ഒപ്പിടുക','ആദ്യ ഗഡു 9,000 റിയാൽ അടച്ച് രസീത് വാങ്ങുക','ഒഴിയാനാണെങ്കിൽ ജനുവരി 15-ന് മുമ്പ് എഴുതി അറിയിക്കുക'],warning:'',risk:'medium'},true);
+
+/* ---------- 2. COOK ---------- */
+let cookImg=null;
+async function pickCook(f){if(!f)return;try{cookImg=await readImage(f,1280);$('cookPrev').src=cookImg.preview;$('cookPrev').classList.remove('hidden')}catch(e){toast(e.message)}}
+$('cookCam').onchange=e=>pickCook(e.target.files[0]);$('cookFile').onchange=e=>pickCook(e.target.files[0]);
+const cookSchema=S({items_seen:ARR,dishes:{type:'ARRAY',items:S({name:STR,time_minutes:{type:'INTEGER'},why:STR,ingredients:ARR,steps:ARR})},shopping_list:ARR,tip:STR});
+function renderCook(o,demo){
+  $('cookOut').innerHTML=`<div class="card">${demo?'<span class="tag" style="margin:0">ഉദാഹരണം</span>':''}
+  ${o.items_seen?.length?`<h3>👀 കണ്ട സാധനങ്ങൾ</h3><p>${o.items_seen.map(esc).join(', ')}</p>`:''}
+  <h3>🍽️ ഇന്ന് ഉണ്ടാക്കാവുന്നത്</h3>${(o.dishes||[]).map((d,i)=>`<div class="dish"><b style="font-size:17px">${i+1}. ${esc(d.name)}</b> <span class="pill">⏱️ ${esc(d.time_minutes)} മിനിറ്റ്</span><p class="muted" style="margin:4px 0">${esc(d.why)}</p><details><summary style="cursor:pointer;color:var(--brand);font-weight:600">എങ്ങനെ ഉണ്ടാക്കാം</summary><h4 style="margin:8px 0 0">വേണ്ടത്</h4>${list(d.ingredients)}<h4 style="margin:8px 0 0">ചെയ്യേണ്ടത്</h4>${olist(d.steps)}<button class="btn small alt" onclick='speak(${JSON.stringify((d.name+'. '+(d.steps||[]).join('. ')).replace(/'/g,"’"))})'>🔊 കേൾക്കാം</button></details></div>`).join('')}
+  ${o.shopping_list?.length?`<h3>🛒 വാങ്ങേണ്ടത്</h3>${list(o.shopping_list)}<button class="btn small alt" id="cShare">📤 ലിസ്റ്റ് ഷെയർ ചെയ്യുക</button>`:''}
+  ${o.tip?`<p class="muted" style="margin-top:10px">💡 ${esc(o.tip)}</p>`:''}</div>`;
+  if($('cShare'))$('cShare').onclick=async()=>{const t='🛒 വാങ്ങേണ്ടത്:\n'+o.shopping_list.map(x=>'• '+x).join('\n')+'\n— സഹായി';if(navigator.share){try{await navigator.share({text:t})}catch(e){}}else{await navigator.clipboard?.writeText(t);toast('കോപ്പി ചെയ്തു')}};
+}
+$('cookGo').onclick=async()=>{const txt=$('cookText').value.trim();if(!cookImg&&!txt){toast('ഫോട്ടോ എടുക്കൂ, അല്ലെങ്കിൽ സാധനങ്ങൾ എഴുതൂ');return}
+  $('cookOut').innerHTML=loading('അടുക്കള നോക്കുന്നു...');
+  const prefs=[$('cookVeg').checked?'Vegetarian only.':'',$('cookQuick').checked?'Each dish must take 30 minutes or less.':'','For '+($('cookPpl').value||2)+' people.'].join(' ');
+  const parts=[];if(cookImg)parts.push({inline_data:{mime_type:cookImg.mime,data:cookImg.data}});
+  parts.push({text:`You are "Sahayi", a friendly Kerala home cook. ${cookImg?'Look at this photo of a fridge/kitchen and list the food items you can clearly see.':''} ${txt?'The user also says they have: '+txt:''}
+Suggest 3 dishes (mostly Kerala / South Indian home style, simple, using mainly what is available) in Malayalam. ${prefs}
+Fill JSON in Malayalam script: items_seen (what you identified), dishes (name, time_minutes, why it fits, ingredients with rough amounts, 4-8 short steps), shopping_list (only the few missing items needed), tip (one short tip to avoid food waste). Don't list items you are not sure about.`});
+  try{renderCook(await gemini(parts,cookSchema,.6))}catch(e){$('cookOut').innerHTML=errBox(e)}};
+$('cookDemo').onclick=()=>renderCook({items_seen:['മുട്ട','ഉള്ളി','തക്കാളി','പച്ചമുളക്','ബാക്കി വന്ന ചോറ്','തൈര്'],dishes:[{name:'മുട്ട ഫ്രൈഡ് റൈസ് (കേരള സ്റ്റൈൽ)',time_minutes:20,why:'ബാക്കി വന്ന ചോറും മുട്ടയും നന്നായി ഉപയോഗിക്കാം',ingredients:['ചോറ് 2 കപ്പ്','മുട്ട 3','ഉള്ളി 1','പച്ചമുളക് 2','കുരുമുളക് പൊടി'],steps:['ഉള്ളിയും മുളകും വഴറ്റുക','മുട്ട പൊട്ടിച്ച് ചിക്കിയെടുക്കുക','ചോറ് ചേർത്ത് ഇളക്കുക','ഉപ്പും കുരുമുളകും ചേർത്ത് വാങ്ങുക']},{name:'മുട്ട റോസ്റ്റ്',time_minutes:30,why:'ഉള്ളിയും തക്കാളിയും ആവശ്യത്തിന് ഉണ്ട്',ingredients:['മുട്ട 4 (പുഴുങ്ങിയത്)','ഉള്ളി 2','തക്കാളി 1','മുളകുപൊടി, മഞ്ഞൾ'],steps:['മുട്ട പുഴുങ്ങി തൊലി കളയുക','ഉള്ളി നന്നായി വഴറ്റുക','തക്കാളിയും പൊടികളും ചേർക്കുക','മുട്ട ചേർത്ത് 5 മിനിറ്റ് വേവിക്കുക']},{name:'തൈര് സാദം',time_minutes:10,why:'വേഗം ഉണ്ടാക്കാം, ചൂടിന് നല്ലത്',ingredients:['ചോറ് 1 കപ്പ്','തൈര് 1 കപ്പ്','പച്ചമുളക്','കടുക്'],steps:['ചോറും തൈരും ഉപ്പും ചേർത്ത് ഉടയ്ക്കുക','കടുകും മുളകും താളിച്ച് ചേർക്കുക']}],shopping_list:['കറിവേപ്പില','മല്ലിയില'],tip:'തക്കാളി പഴുത്തു തുടങ്ങി, ഇന്ന് തന്നെ ഉപയോഗിക്കൂ.'},true);
+
+/* ---------- 3. REMIND ---------- */
+const remSchema=S({title:STR,date:STR,time:STR,repeat:{type:'STRING',enum:['none','daily','weekly','monthly','yearly']},note:STR,confirm:STR});
+$('remMic').dataset.auto='remGo';
+const stopRemMic=makeListener($('remMic'),$('remText'),false);
+function showRemCard(r,confirmText,demo){$('remOut').innerHTML=`<div class="card">${demo?'<span class="tag" style="margin:0">ഉദാഹരണം</span>':''}<p class="big" style="font-size:17px">✅ ${esc(confirmText||'ചേർത്തു')}</p>${remHTML(r)}</div>`}
+$('remGo').onclick=async()=>{stopRemMic();const t=$('remText').value.trim();if(!t){toast('എന്താണ് ഓർമ്മിപ്പിക്കേണ്ടത് എന്ന് പറയൂ');return}
+  $('remOut').innerHTML=loading();
+  try{const o=await gemini([{text:`You turn a spoken sentence (Malayalam, Manglish or English) into a reminder. Current local date/time: ${nowLocal()}.
+Sentence: "${t}"
+Return JSON: title (short Malayalam), date (YYYY-MM-DD), time (HH:MM 24h; if no time given choose a sensible one: morning 09:00, afternoon 14:00, evening 18:00, night 21:00), repeat (none/daily/weekly/monthly/yearly), note (Malayalam, extra details or ""), confirm (one friendly Malayalam sentence confirming when you will remind).`}],remSchema,.1);
+    const r={title:o.title||t,at:`${o.date}T${o.time||'09:00'}`,repeat:o.repeat||'none',note:o.note||'',source:'പറയൂ, ഓർക്കാം'};
+    if(isNaN(new Date(r.at)))throw new Error('തീയതി മനസ്സിലായില്ല, ഒന്നുകൂടി വ്യക്തമായി പറയൂ');
+    addReminder(r);showRemCard(store.reminders[store.reminders.length-1],o.confirm);$('remText').value='';speak(o.confirm||r.title)
+  }catch(e){$('remOut').innerHTML=errBox(e)}};
+$('remDemo').onclick=()=>{const d=new Date();d.setDate(d.getDate()+1);const r={id:'demo',title:'ഉമ്മയെ വിളിക്കണം',at:`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T17:00`,repeat:'none',note:'"നാളെ വൈകുന്നേരം അഞ്ചു മണിക്ക് ഉമ്മയെ വിളിക്കണം" എന്ന് പറഞ്ഞതിൽ നിന്ന്',source:'ഉദാഹരണം'};$('remOut').innerHTML=`<div class="card"><span class="tag" style="margin:0">ഉദാഹരണം</span><p class="big" style="font-size:17px">✅ ശരി, നാളെ വൈകുന്നേരം 5 മണിക്ക് ഉമ്മയെ വിളിക്കാൻ ഓർമ്മിപ്പിക്കാം.</p>${remHTML(r,true)}</div>`};
+
+/* ---------- init ---------- */
+if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=()=>{};
+const start=(location.hash||'#home').slice(1);go(['home','paper','cook','remind'].includes(start)?start:'home');
+</script>
+</body>
+</html>
